@@ -22,7 +22,7 @@ body { background: #e8774f; color: var(--color-paper); font-family: var(--font-b
 button { font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-.game { position: absolute; inset: 0; overflow: hidden; }
+.game { position: absolute; inset: 0; overflow: clip; }
 body:has(.game:not([data-phase="menu"])) { overflow: hidden; }
 body:has(.game:not([data-phase="menu"])) .about { display: none; }
 /* On the menu a swipe over the 3D scene scrolls the page. */

@@ -10,6 +10,7 @@ import { Records } from './Records.tsx';
 import { wallet } from '../../data/profile.ts';
 import { dailyReward, todayKey } from '../../game/mechanics/Progression.ts';
 import { SoundButton } from './GameHUD.tsx';
+import { FullscreenButton } from './FullscreenButton.tsx';
 import { Coin, Crown, MusicIcon } from './icons.tsx';
 
 export function MainMenu() {
@@ -33,6 +34,7 @@ export function MainMenu() {
             <a className="btn round text-[22px] no-underline" href="#about" aria-label="How to play guide and more about this game" data-about>?</a>
             <button className="btn round" aria-label={p.music ? 'Turn music off' : 'Turn music on'} aria-pressed={p.music} onClick={go(() => setSetting('music', !p.music))}><MusicIcon on={p.music} /></button>
             <SoundButton />
+            <FullscreenButton />
           </div>
         </div>
         <motion.header className="menu-head ghost mt-1 text-center min-[820px]:mt-auto min-[820px]:ml-[4vw] min-[820px]:w-[440px]" initial={{ scale: 0.5, opacity: 0, y: -30 }} animate={{ scale: 1, opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 14 }}>

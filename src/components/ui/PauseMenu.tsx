@@ -2,6 +2,7 @@ import { useGame } from '../../store/gameStore.ts';
 import { emit } from '../../game/events.ts';
 import { Modal } from './Modal.tsx';
 import { MusicIcon, SoundIcon } from './icons.tsx';
+import { FullscreenButton } from './FullscreenButton.tsx';
 
 export function AudioToggles() {
   const { sound, music } = useGame((s) => s.profile);
@@ -27,6 +28,7 @@ export function PauseMenu() {
       <div className="flex flex-col gap-4">
         <button className="btn mari min-h-[58px] text-[22px]" onClick={go(resume)}>Resume</button>
         <AudioToggles />
+        <FullscreenButton wide />
         <button className="btn" data-quality={quality} onClick={go(() => setQuality(QUALITY[(QUALITY.indexOf(quality) + 1) % QUALITY.length]))}>Graphics: {quality[0].toUpperCase() + quality.slice(1)}</button>
         {zen && <button className="btn teal" onClick={go(closeStall)}>Close the stall</button>}
         <button className="btn" onClick={go(replay)}>Restart round</button>
