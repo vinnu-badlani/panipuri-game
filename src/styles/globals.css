@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@font-face { font-family: "Modak"; src: url("@fontsource/modak/files/modak-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+@font-face { font-family: "Modak"; src: url("@fontsource/modak/files/modak-devanagari-400-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+25CC; font-display: swap; }
+@font-face { font-family: "Baloo 2"; font-weight: 600; src: url("@fontsource/baloo-2/files/baloo-2-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20B9; font-display: swap; }
+@font-face { font-family: "Baloo 2"; font-weight: 800; src: url("@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20B9; font-display: swap; }
+@font-face { font-family: "Baloo 2"; font-weight: 800; src: url("@fontsource/baloo-2/files/baloo-2-devanagari-800-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC; font-display: swap; }
+
+@theme {
+  --font-display: "Modak", "Baloo 2", system-ui, sans-serif;
+  --font-body: "Baloo 2", system-ui, sans-serif;
+  --color-rani: #d81b60;
+  --color-ranidark: #8e0c3d;
+  --color-maroon: #4a0618;
+  --color-mari: #ffb300;
+  --color-paper: #fff3d6;
+  --color-teal: #0f8a86;
+}
+html, body, #root { height: 100%; margin: 0; }
+body { background: #e8774f; color: var(--color-paper); font-family: var(--font-body); font-weight: 600; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.game { position: fixed; inset: 0; overflow: hidden; }
+.layer { position: absolute; inset: 0; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); pointer-events: none; }
+.layer > * , .hit { pointer-events: auto; }
+.ghost { pointer-events: none !important; }
+
+/* Hand-painted signboard lettering */
+.paint { font-family: var(--font-display); font-weight: 400; color: var(--color-mari); -webkit-text-stroke: .13em var(--color-maroon); paint-order: stroke fill; line-height: .84; letter-spacing: .01em; filter: drop-shadow(0 .06em 0 var(--color-maroon)); }
+
+/* Chunky painted buttons: a flat face on a darker lip that squashes when pressed */
+.btn { --face: var(--color-paper); --lip: #cf9e62; --ink: var(--color-maroon); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 18px 10px; border: 0; border-radius: 18px; background: var(--face); color: var(--ink); font-weight: 800; line-height: 1.1; box-shadow: 0 6px 0 var(--lip), 0 9px 14px rgb(74 6 24 / .35); transition: transform .08s, box-shadow .08s, filter .15s; }
+.btn:active, .btn.down { transform: translateY(5px); box-shadow: 0 1px 0 var(--lip), 0 2px 5px rgb(74 6 24 / .35); }
+@media (hover: hover) { .btn:hover { filter: brightness(1.06); } .bowl:hover .dish { transform: translateY(-3px); } }
+.btn.mari { --face: var(--color-mari); --lip: #b96a00; }
+.btn.rani { --face: var(--color-rani); --lip: var(--color-ranidark); --ink: #fff; }
+.btn.teal { --face: var(--color-teal); --lip: #07524f; --ink: #fff; }
+.btn.round { width: 46px; min-height: 46px; padding: 0 0 2px; border-radius: 50%; }
+
+.panel { background: var(--color-maroon); border: 4px solid var(--color-mari); border-radius: 26px; box-shadow: 0 0 0 4px var(--color-rani), 0 18px 40px rgb(40 0 14 / .5); }
+.pill { background: var(--color-maroon); border: 2.5px solid var(--color-mari); border-radius: 999px; }
+
+/* Ingredient dock */
+.dock { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 4px; }
+.bowl { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 0 2px; border: 0; background: none; color: #fff; }
+.bowl .dish { width: min(100%, 58px); aspect-ratio: 1; transition: transform .1s; filter: drop-shadow(0 4px 3px rgb(40 0 14 / .45)); }
+.bowl:active .dish { transform: scale(.88); }
+.bowl .tag { margin-top: -9px; padding: 1px 7px 0; border-radius: 8px; font-size: 13px; font-weight: 800; line-height: 1.35; white-space: nowrap; color: #fff; box-shadow: 0 2px 0 rgb(40 0 14 / .4); z-index: 1; }
+.bowl .key { position: absolute; top: 0; right: 4px; display: none; }
+.bowl.used .dish { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 7px #ffe27a); }
+.bowl.dim { opacity: .5; }
+.pulse .dish, .pulse.btn { animation: pulse .8s ease-in-out infinite alternate; }
+@keyframes pulse { from { transform: scale(1); filter: drop-shadow(0 0 2px #fff); } to { transform: scale(1.14); filter: drop-shadow(0 0 12px #ffe27a); } }
+.pulse.btn { animation-name: pulse-btn; }
+@keyframes pulse-btn { to { transform: scale(1.04); filter: brightness(1.12) drop-shadow(0 0 10px #ffe27a); } }
+.divider { display: none; }
+
+@media (min-width: 820px) {
+  .dock { display: flex; justify-content: center; gap: 8px; }
+  .dock .bowl { width: 74px; }
+  .bowl .dish { width: 66px; }
+  .bowl .key { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--color-paper); color: var(--color-maroon); font-size: 13px; font-weight: 800; z-index: 2; }
+}
+@media (max-height: 520px) {
+  .dock { display: flex; justify-content: center; }
+  .dock .bowl { width: 60px; } .bowl .dish { width: 46px; }
+  .menu-nav { gap: 6px !important; padding-bottom: 0 !important; }
+  .menu-nav .btn { min-height: 40px !important; padding-top: 4px !important; padding-bottom: 5px !important; } .menu-nav > * { margin-top: 0 !important; }
+  .menu-head > svg, .menu-head > p { display: none; }
+  .menu-head h1 > span { font-size: 42px !important; }
+  .slip-slot { position: absolute; left: 12px; top: 74px; width: 290px; }
+  .slip-slot .slip { zoom: .9; }
+}
+
+/* Order slip: paper torn off the vendor's pad */
+.slip { background: var(--color-paper); color: var(--color-maroon); border-radius: 14px 14px 0 0; filter: drop-shadow(0 6px 8px rgb(40 0 14 / .35)); }
+.slip::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: linear-gradient(135deg, var(--color-paper) 50%, transparent 51%) 0 0 / 14px 8px repeat-x, linear-gradient(225deg, var(--color-paper) 50%, transparent 51%) 0 0 / 14px 8px repeat-x; }
+
+.marquee-dot { animation: twinkle 1.2s steps(2) infinite; }
+.marquee-dot:nth-child(even) { animation-delay: .6s; }
+@keyframes twinkle { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
