@@ -26,6 +26,12 @@ export default function GameCanvas({ onReady }: { onReady: () => void }) {
   const cfg = TIERS[tier];
   const max = Math.min(typeof devicePixelRatio === 'number' ? devicePixelRatio : 1, cfg.dpr);
   const [scale, setScale] = useState(1);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(document.getElementById('root')!);
+    return () => io.disconnect();
+  }, []);
   const dpr = Math.max(0.75, max * scale);
   // Resolution gives way first; effects only drop a tier once that is not enough.
   const decline = () => {
@@ -34,7 +40,7 @@ export default function GameCanvas({ onReady }: { onReady: () => void }) {
   };
   return (
     <Canvas
-      shadows={{ type: PCFShadowMap }} dpr={dpr} frameloop={paused ? 'demand' : 'always'}
+      shadows={{ type: PCFShadowMap }} dpr={dpr} frameloop={!onScreen ? 'never' : paused ? 'demand' : 'always'}
       gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.08 }}
       camera={{ fov: 45, near: 0.1, far: 90, position: [2, 2.2, -6] }} style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
     >

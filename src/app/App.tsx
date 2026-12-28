@@ -41,6 +41,7 @@ export function App() {
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
   const inRound = phase !== 'menu';
+  useEffect(() => { if (inRound) window.scrollTo(0, 0); }, [inRound]);
   return (
     <main className="game" data-phase={phase}>
       <NoWebGL>

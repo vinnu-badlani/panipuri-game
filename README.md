@@ -16,6 +16,10 @@ npm test           # game-rule tests
 
 `npm run build:single` packs the whole game into one HTML file in `dist-single/`, which is handy for sharing a preview.
 
+## SEO
+
+The guide below the game, the metadata and the JSON-LD are plain HTML in `index.html`, so they need no JavaScript to be read. Update that text when rules, scores or modes change. `public/` holds `robots.txt`, `sitemap.xml` (bump `lastmod` when the page changes), icons, the social card and the 404 page. The canonical address is `https://panipuri.playfuddu.in/`.
+
 ## Deploy to Vercel
 
 1. Create an empty GitHub repository.

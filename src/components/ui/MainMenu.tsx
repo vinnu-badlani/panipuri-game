@@ -30,13 +30,14 @@ export function MainMenu() {
             {gift && <button className="btn rani hit mt-1 px-3! text-[14px]" style={{ minHeight: 36 }} onClick={claimDaily} data-gift>🎁 +{gift.coins}</button>}
           </div>
           <div className="hit flex gap-2">
+            <a className="btn round text-[22px] no-underline" href="#about" aria-label="How to play guide and more about this game" data-about>?</a>
             <button className="btn round" aria-label={p.music ? 'Turn music off' : 'Turn music on'} aria-pressed={p.music} onClick={go(() => setSetting('music', !p.music))}><MusicIcon on={p.music} /></button>
             <SoundButton />
           </div>
         </div>
         <motion.header className="menu-head ghost mt-1 text-center min-[820px]:mt-auto min-[820px]:ml-[4vw] min-[820px]:w-[440px]" initial={{ scale: 0.5, opacity: 0, y: -30 }} animate={{ scale: 1, opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 14 }}>
           <Crown className="mx-auto -mb-1 w-[clamp(54px,9vh,86px)] rotate-[-6deg]" />
-          <h1 className="paint"><span className="block text-[clamp(50px,min(16.5vw,12vh),112px)]">Pani Puri</span><span className="-mt-[.04em] block text-[clamp(62px,min(21vw,15vh),140px)] text-paper">King</span></h1>
+          <div className="menu-title paint" role="img" aria-label="Pani Puri King"><span className="block text-[clamp(50px,min(16.5vw,12vh),112px)]">Pani Puri</span><span className="-mt-[.04em] block text-[clamp(62px,min(21vw,15vh),140px)] text-paper">King</span></div>
           <p className="mt-2 inline-block -rotate-2 rounded-lg bg-rani px-3 text-[clamp(16px,2.300vh,21px)] leading-8 font-extrabold text-white">Ek plate aur laga bhaiya!</p>
         </motion.header>
         <div className="ghost flex-1 min-[820px]:max-h-6" />
